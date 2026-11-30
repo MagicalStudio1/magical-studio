@@ -6,9 +6,6 @@
 #include <Geode/modify/CCLabelBMFont.hpp>
 #include <chrono>
 
-// Magical Language - bang dich (khong phu thuoc Geode, de kiem tra rieng).
-// Dich cac chu tieng Viet khong dau cua mod Magical (magical.studio) sang English.
-
 #include <algorithm>
 #include <cctype>
 #include <optional>
@@ -28,10 +25,8 @@ namespace magical::lang {
         return idx == 1 ? e.en : e.vi;
     }
 
-    // Chuoi day du (da bo khoang trang dau/cuoi). {} = so.
     inline const std::vector<Entry>& exactList() {
         static const std::vector<Entry> v = {
-            // --- Ten setting trong Settings for Magical ---
             {"Bat Auto Deco", "Enable Auto Deco"},
             {"Phong cach trang tri mac dinh", "Default decoration style"},
             {"Hoa tiet ben trong mac dinh", "Default inner pattern"},
@@ -41,7 +36,6 @@ namespace magical::lang {
             {"Bat do sau 3D (Extrusion)", "Enable 3D depth (Extrusion)"},
             {"So doi tuong toi da moi lan chay", "Max objects per run"},
 
-            // --- Auto Deco Studio ---
             {"Trang tri", "Decorate"},
             {"Xoa Deco", "Clear Deco"},
             {"Cai dat", "Settings"},
@@ -79,7 +73,6 @@ namespace magical::lang {
             {"Da xoa {} vat deco!", "Cleared {} deco objects!"},
             {"Chon:{}/{} -> Lenh:{} -> Tao:{}", "Sel:{}/{} -> Cmds:{} -> Made:{}"},
 
-            // --- Mo ta tung phong cach ---
             {"Modern: Tam vang am, vien dong & anh kinh bong", "Modern: Warm gold panels, bronze trim & glass shine"},
             {"Tech: Tam coban, vat canh doi & nut dan dien", "Tech: Cobalt panels, chamfered edges & circuit nodes"},
             {"Hell: Vo obsidian do tham, vet nut than & nhiet", "Hell: Dark red obsidian shell, coal cracks & heat"},
@@ -105,7 +98,6 @@ namespace magical::lang {
         return v;
     }
 
-    // Tu / nhan chi dung ben trong cau dang "Nhan: Gia tri" hoac cac doan cach nhau boi " | ".
     inline const std::vector<Entry>& partList() {
         static const std::vector<Entry> v = {
             {"Hoa van", "Pattern"},
@@ -152,7 +144,6 @@ namespace magical::lang {
         return s.substr(a, b - a);
     }
 
-    // Tra cuu chuoi day du, co ho tro so (thay so bang {} roi dien lai).
     inline std::optional<std::string> translateCore(std::string const& core, int idx) {
         auto const& ex = exactMap();
         if (auto it = ex.find(core); it != ex.end()) return std::string(pick(*it->second, idx));
@@ -195,7 +186,6 @@ namespace magical::lang {
         return std::nullopt;
     }
 
-    // Mot doan: chuoi day du, hoac dang "Nhan: Gia tri".
     inline std::optional<std::string> translateSegment(std::string const& core, int idx) {
         if (auto r = translateCore(core, idx)) return r;
         auto pos = core.find(':');
@@ -209,13 +199,11 @@ namespace magical::lang {
         return (k ? *k : key) + sep + (v ? *v : val);
     }
 
-    // Tra ve chuoi da dich, hoac nullopt neu khong can doi.
     inline std::optional<std::string> translateUncached(std::string const& in, int idx) {
         if (idx == 0) return std::nullopt;
         if (in.size() < 3 || in.size() > 300) return std::nullopt;
         if (!std::any_of(in.begin(), in.end(), [](char c) { return std::isalpha((unsigned char)c) != 0; })) return std::nullopt;
 
-        // Giu nguyen khoang trang dau/cuoi
         size_t a = 0, b = in.size();
         while (a < b && std::isspace((unsigned char)in[a])) ++a;
         while (b > a && std::isspace((unsigned char)in[b - 1])) --b;
@@ -223,7 +211,6 @@ namespace magical::lang {
 
         if (auto r = translateCore(core, idx)) return lead + *r + tail;
 
-        // Cau gom nhieu doan cach nhau boi '|'
         std::string out;
         bool changed = false;
         size_t start = 0;
@@ -263,7 +250,6 @@ namespace magical::lang {
 
 using namespace geode::prelude;
 
-// Doc setting toi da 2 lan/giay de khong lam cham game.
 static std::string const& currentLang() {
     static std::string cached = "Tieng Viet";
     static std::chrono::steady_clock::time_point last{};
@@ -271,7 +257,6 @@ static std::string const& currentLang() {
     if (last.time_since_epoch().count() == 0 || now - last > std::chrono::milliseconds(500)) {
         last = now;
         cached = "Tieng Viet";
-        // Doc setting "language" cua mod Magical (magical.studio) de nguoi dung doi trong "Settings for Magical".
         if (auto m = Loader::get()->getLoadedMod("magical.studio")) {
             if (m->hasSetting("language")) cached = m->getSettingValue<std::string>("language");
         }
