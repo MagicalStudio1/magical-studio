@@ -5,73 +5,17 @@
         "android": "2.2091"
     },
     "version": "v1.3.0",
-    "id": "magical.studio",
-    "name": "Magical",
+    "id": "magical.lang",
+    "name": "Magical Language",
     "developer": "Magical Studio",
-    "description": "Auto Deco Studio: tu dong trang tri khoi, gai va nen. Ho tro 4 ngon ngu: Viet, Anh, Tay Ban Nha, Han.",
-    "resources": {
-        "files": ["logo.png"]
-    },
+    "description": "Mod phu tro doi ngon ngu cho Magical (magical.studio): Tieng Viet, English, Espanol, Korean.",
     "settings": {
-        "enabled": {
-            "name": "Enable Auto Deco",
-            "description": "Turn Auto Deco on or off.",
-            "type": "bool",
-            "default": true
-        },
         "language": {
-            "name": "Language",
-            "description": "Studio language: vi, en, es, ko (can also be changed inside the Studio).",
+            "name": "Language / Ngon ngu",
+            "description": "Language for the Magical mod: vi = Tieng Viet, en = English, es = Espanol, ko = Korean (needs a Hangul font, falls back to English).",
             "type": "string",
             "default": "vi",
             "one-of": ["vi", "en", "es", "ko"]
-        },
-        "style": {
-            "name": "Default style",
-            "description": "Default decoration style.",
-            "type": "string",
-            "default": "tech",
-            "one-of": ["modern","tech","hell","cyberglow","cyber","void","abyssal","glow","circuit","moonlit","skyline","fortress","frost","voltage","candy","neon","nightmare","reactor","gilded","stone","solar","inferno","thorn"]
-        },
-        "pattern": {
-            "name": "Default inner pattern",
-            "description": "Pattern inside blocks.",
-            "type": "string",
-            "default": "auto",
-            "one-of": ["auto","clean","focal","corners","stripes","grid"]
-        },
-        "bg-style": {
-            "name": "Default background variant",
-            "description": "Background type (none = no background).",
-            "type": "string",
-            "default": "layered",
-            "one-of": ["style","grid","layered","minimal","patterned","none"]
-        },
-        "use-custom-color": {
-            "name": "Use custom color",
-            "description": "Override the style color with your own RGB color.",
-            "type": "bool",
-            "default": false
-        },
-        "custom-color": {
-            "name": "Custom RGB color",
-            "description": "Your custom RGB color.",
-            "type": "rgb",
-            "default": [246, 136, 8]
-        },
-        "enable-3d": {
-            "name": "3D depth (Extrusion)",
-            "description": "Add a shadow-like depth layer behind decorated blocks.",
-            "type": "bool",
-            "default": true
-        },
-        "max-objects": {
-            "name": "Max objects per run",
-            "description": "Safety limit to avoid lag or editor crashes.",
-            "type": "int",
-            "default": 3000,
-            "min": 50,
-            "max": 10000
         }
     }
 }
