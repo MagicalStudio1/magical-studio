@@ -4,110 +4,72 @@
         "win": "2.2091",
         "android": "2.2091"
     },
-    "version": "1.2.0",
+    "version": "v1.3.0",
     "id": "magical.studio",
     "name": "Magical",
     "developer": "Magical Studio",
-    "description": "Cach dung: Chon khoi, doc hoac gai trong trinh chinh sua GD, nhan nut Auto Deco, chon mot phong cach (22 phong cach; Stone & Fortress duoc giu nguyen), chon hoa tiet/3D/mau tuy chinh & bien the nen, roi nhan Trang tri (v1.2).",
+    "description": "Auto Deco Studio: tu dong trang tri khoi, gai va nen. Ho tro 4 ngon ngu: Viet, Anh, Tay Ban Nha, Han.",
     "resources": {
-        "files": [
-            "logo.png",
-            "resources/*.png"
-        ]
+        "files": ["logo.png"]
     },
     "settings": {
         "enabled": {
-            "name": "Bat Auto Deco",
-            "description": "Bat hoac tat Auto Deco.",
+            "name": "Enable Auto Deco",
+            "description": "Turn Auto Deco on or off.",
             "type": "bool",
             "default": true
         },
+        "language": {
+            "name": "Language",
+            "description": "Studio language: vi, en, es, ko (can also be changed inside the Studio).",
+            "type": "string",
+            "default": "vi",
+            "one-of": ["vi", "en", "es", "ko"]
+        },
         "style": {
-            "name": "Phong cach trang tri mac dinh",
-            "description": "Mau mac dinh duoc chon trong cua so Auto Deco.",
+            "name": "Default style",
+            "description": "Default decoration style.",
             "type": "string",
             "default": "tech",
-            "one-of": [
-                "modern",
-                "tech",
-                "hell",
-                "cyberglow",
-                "cyber",
-                "void",
-                "abyssal",
-                "glow",
-                "circuit",
-                "moonlit",
-                "skyline",
-                "fortress",
-                "frost",
-                "voltage",
-                "candy",
-                "neon",
-                "nightmare",
-                "reactor",
-                "gilded",
-                "stone",
-                "solar",
-                "inferno",
-                "thorn"
-            ]
+            "one-of": ["modern","tech","hell","cyberglow","cyber","void","abyssal","glow","circuit","moonlit","skyline","fortress","frost","voltage","candy","neon","nightmare","reactor","gilded","stone","solar","inferno","thorn"]
         },
         "pattern": {
-            "name": "Hoa tiet ben trong mac dinh",
-            "description": "Hoa tiet chi tiet ben trong cac khoi.",
+            "name": "Default inner pattern",
+            "description": "Pattern inside blocks.",
             "type": "string",
             "default": "auto",
-            "one-of": [
-                "auto",
-                "clean",
-                "focal",
-                "corners",
-                "stripes",
-                "grid"
-            ]
+            "one-of": ["auto","clean","focal","corners","stripes","grid"]
         },
         "bg-style": {
-            "name": "Bien the nen mac dinh",
-            "description": "Kieu nen duoc dung khi bat BG.",
+            "name": "Default background variant",
+            "description": "Background type (none = no background).",
             "type": "string",
-            "default": "style",
-            "one-of": [
-                "style",
-                "grid",
-                "layered",
-                "minimal",
-                "patterned",
-                "none"
-            ]
+            "default": "layered",
+            "one-of": ["style","grid","layered","minimal","patterned","none"]
         },
         "use-custom-color": {
-            "name": "Dung mau tuy chinh",
-            "description": "Ghi de bang mau mac dinh cua phong cach bang mau ban tu chon.",
+            "name": "Use custom color",
+            "description": "Override the style color with your own RGB color.",
             "type": "bool",
             "default": false
         },
         "custom-color": {
-            "name": "Mau RGB tuy chinh",
-            "description": "Mau RGB co ban tuy chinh, chon qua nut Mau tuy chinh trong Cai dat Studio.",
+            "name": "Custom RGB color",
+            "description": "Your custom RGB color.",
             "type": "rgb",
-            "default": [
-                246,
-                136,
-                8
-            ]
+            "default": [246, 136, 8]
         },
         "enable-3d": {
-            "name": "Bat do sau 3D (Extrusion)",
-            "description": "Them bong do do sau 3D dang cu cho cac cau truc duoc trang tri.",
+            "name": "3D depth (Extrusion)",
+            "description": "Add a shadow-like depth layer behind decorated blocks.",
             "type": "bool",
             "default": true
         },
         "max-objects": {
-            "name": "So doi tuong toi da moi lan chay",
-            "description": "Gioi han an toan de tranh giat lag hoac crash trinh chinh sua.",
+            "name": "Max objects per run",
+            "description": "Safety limit to avoid lag or editor crashes.",
             "type": "int",
-            "default": 10000,
+            "default": 3000,
             "min": 50,
             "max": 10000
         }
