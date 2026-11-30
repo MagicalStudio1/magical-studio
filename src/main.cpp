@@ -1,10 +1,13 @@
 // Magical Language - mod phu tro doi ngon ngu cho mod Magical (magical.studio).
-// 1 file duy nhat: bang dich + hook CCLabelBMFont::setString.
+// 1 file duy nhat: bang dich + hook CCLabelBMFont (setString + create).
 // Moi chu tieng Viet cua Magical duoc dich theo setting "language" (Tieng Viet / English).
 
 #include <Geode/Geode.hpp>
 #include <Geode/modify/CCLabelBMFont.hpp>
 #include <chrono>
+
+// Magical Language - bang dich (khong phu thuoc Geode, de kiem tra rieng).
+// Dich cac chu tieng Viet khong dau cua mod Magical (magical.studio) sang English.
 
 #include <algorithm>
 #include <cctype>
@@ -25,8 +28,10 @@ namespace magical::lang {
         return idx == 1 ? e.en : e.vi;
     }
 
+    // Chuoi day du (da bo khoang trang dau/cuoi). {} = so.
     inline const std::vector<Entry>& exactList() {
         static const std::vector<Entry> v = {
+            // --- Ten setting trong Settings for Magical ---
             {"Bat Auto Deco", "Enable Auto Deco"},
             {"Phong cach trang tri mac dinh", "Default decoration style"},
             {"Hoa tiet ben trong mac dinh", "Default inner pattern"},
@@ -35,7 +40,16 @@ namespace magical::lang {
             {"Mau RGB tuy chinh", "Custom RGB color"},
             {"Bat do sau 3D (Extrusion)", "Enable 3D depth (Extrusion)"},
             {"So doi tuong toi da moi lan chay", "Max objects per run"},
+            {"Bat hoac tat Auto Deco.", "Turn Auto Deco on or off."},
+            {"Mau mac dinh duoc chon trong cua so Auto Deco.", "Default style selected in the Auto Deco window."},
+            {"Hoa tiet chi tiet ben trong cac khoi.", "Detailed pattern inside blocks."},
+            {"Kieu nen duoc dung khi bat BG.", "Background style used when BG is on."},
+            {"Ghi de bang mau mac dinh cua phong cach bang mau ban tu chon.", "Override the style's default color with your own color."},
+            {"Mau RGB co ban tuy chinh, chon qua nut Mau tuy chinh trong Cai dat Studio.", "Your custom base RGB color, picked via the Custom color button in Studio Settings."},
+            {"Them bong do do sau 3D dang cu cho cac cau truc duoc trang tri.", "Adds extruded 3D depth shadows to decorated structures."},
+            {"Gioi han an toan de tranh giat lag hoac crash trinh chinh sua.", "Safety limit to avoid lag or editor crashes."},
 
+            // --- Auto Deco Studio ---
             {"Trang tri", "Decorate"},
             {"Xoa Deco", "Clear Deco"},
             {"Cai dat", "Settings"},
@@ -73,6 +87,7 @@ namespace magical::lang {
             {"Da xoa {} vat deco!", "Cleared {} deco objects!"},
             {"Chon:{}/{} -> Lenh:{} -> Tao:{}", "Sel:{}/{} -> Cmds:{} -> Made:{}"},
 
+            // --- Mo ta tung phong cach ---
             {"Modern: Tam vang am, vien dong & anh kinh bong", "Modern: Warm gold panels, bronze trim & glass shine"},
             {"Tech: Tam coban, vat canh doi & nut dan dien", "Tech: Cobalt panels, chamfered edges & circuit nodes"},
             {"Hell: Vo obsidian do tham, vet nut than & nhiet", "Hell: Dark red obsidian shell, coal cracks & heat"},
@@ -98,6 +113,7 @@ namespace magical::lang {
         return v;
     }
 
+    // Tu / nhan chi dung ben trong cau dang "Nhan: Gia tri" hoac cac doan cach nhau boi " | ".
     inline const std::vector<Entry>& partList() {
         static const std::vector<Entry> v = {
             {"Hoa van", "Pattern"},
@@ -144,6 +160,7 @@ namespace magical::lang {
         return s.substr(a, b - a);
     }
 
+    // Tra cuu chuoi day du, co ho tro so (thay so bang {} roi dien lai).
     inline std::optional<std::string> translateCore(std::string const& core, int idx) {
         auto const& ex = exactMap();
         if (auto it = ex.find(core); it != ex.end()) return std::string(pick(*it->second, idx));
@@ -186,6 +203,7 @@ namespace magical::lang {
         return std::nullopt;
     }
 
+    // Mot doan: chuoi day du, hoac dang "Nhan: Gia tri".
     inline std::optional<std::string> translateSegment(std::string const& core, int idx) {
         if (auto r = translateCore(core, idx)) return r;
         auto pos = core.find(':');
@@ -199,11 +217,13 @@ namespace magical::lang {
         return (k ? *k : key) + sep + (v ? *v : val);
     }
 
+    // Tra ve chuoi da dich, hoac nullopt neu khong can doi.
     inline std::optional<std::string> translateUncached(std::string const& in, int idx) {
         if (idx == 0) return std::nullopt;
         if (in.size() < 3 || in.size() > 300) return std::nullopt;
         if (!std::any_of(in.begin(), in.end(), [](char c) { return std::isalpha((unsigned char)c) != 0; })) return std::nullopt;
 
+        // Giu nguyen khoang trang dau/cuoi
         size_t a = 0, b = in.size();
         while (a < b && std::isspace((unsigned char)in[a])) ++a;
         while (b > a && std::isspace((unsigned char)in[b - 1])) --b;
@@ -211,6 +231,7 @@ namespace magical::lang {
 
         if (auto r = translateCore(core, idx)) return lead + *r + tail;
 
+        // Cau gom nhieu doan cach nhau boi '|'
         std::string out;
         bool changed = false;
         size_t start = 0;
@@ -238,6 +259,9 @@ namespace magical::lang {
     inline std::optional<std::string> translate(std::string const& in, std::string const& lang) {
         int idx = langIndex(lang);
         if (idx == 0) return std::nullopt;
+        // Loc nhanh: bo qua chuoi ngan / khong co chu cai (so, thoi gian...) truoc khi dung cache.
+        if (in.size() < 3 || in.size() > 300) return std::nullopt;
+        if (!std::any_of(in.begin(), in.end(), [](char c) { return std::isalpha((unsigned char)c) != 0; })) return std::nullopt;
         static std::unordered_map<std::string, std::optional<std::string>> cache;
         if (cache.size() > 4000) cache.clear();
         std::string key = std::to_string(idx) + '\x1f' + in;
@@ -250,31 +274,56 @@ namespace magical::lang {
 
 using namespace geode::prelude;
 
+// Doc setting "language" cua mod Magical (magical.studio) toi da 2 lan/giay.
 static std::string const& currentLang() {
     static std::string cached = "Tieng Viet";
     static std::chrono::steady_clock::time_point last{};
     auto now = std::chrono::steady_clock::now();
     if (last.time_since_epoch().count() == 0 || now - last > std::chrono::milliseconds(500)) {
         last = now;
-        cached = "Tieng Viet";
+        std::string value = "Tieng Viet";
+        bool loaded = false, has = false;
         if (auto m = Loader::get()->getLoadedMod("magical.studio")) {
-            if (m->hasSetting("language")) cached = m->getSettingValue<std::string>("language");
+            loaded = true;
+            if (m->hasSetting("language")) {
+                has = true;
+                value = m->getSettingValue<std::string>("language");
+            }
+        }
+        if (value != cached) {
+            log::info("[MagicalLang] language = {} (magical.studio loaded: {}, has setting: {})", value, loaded, has);
+            cached = value;
         }
     }
     return cached;
 }
 
+// Tra ve chuoi da dich neu dang o English va co ban dich, nguoc lai nullopt.
+static std::optional<std::string> maybeTranslate(char const* str) {
+    if (!str) return std::nullopt;
+    auto const& lang = currentLang();
+    if (lang != "English" && lang != "en") return std::nullopt;
+    return magical::lang::translate(str, lang);
+}
+
 class $modify(MagicalLangLabel, CCLabelBMFont) {
+    // Khi chu duoc doi sau khi nhan da tao.
     void setString(char const* str, bool needUpdateLabel) {
-        if (str) {
-            auto const& lang = currentLang();
-            if (lang == "English" || lang == "en") {
-                if (auto translated = magical::lang::translate(str, lang)) {
-                    CCLabelBMFont::setString(translated->c_str(), needUpdateLabel);
-                    return;
-                }
-            }
+        if (auto t = maybeTranslate(str)) {
+            CCLabelBMFont::setString(t->c_str(), needUpdateLabel);
+            return;
         }
         CCLabelBMFont::setString(str, needUpdateLabel);
+    }
+
+    // Khi nhan duoc tao moi (phan lon chu trong Studio duoc tao theo cach nay).
+    static CCLabelBMFont* create(char const* str, char const* fnt) {
+        if (auto t = maybeTranslate(str)) return CCLabelBMFont::create(t->c_str(), fnt);
+        return CCLabelBMFont::create(str, fnt);
+    }
+
+    static CCLabelBMFont* create(char const* str, char const* fnt, float width, CCTextAlignment align, CCPoint offset) {
+        if (auto t = maybeTranslate(str)) return CCLabelBMFont::create(t->c_str(), fnt, width, align, offset);
+        return CCLabelBMFont::create(str, fnt, width, align, offset);
     }
 };
