@@ -8,14 +8,5 @@
     "id": "magical.lang",
     "name": "Magical Language",
     "developer": "Magical Studio",
-    "description": "Mod phu tro doi ngon ngu cho Magical (magical.studio): Tieng Viet, English, Espanol, Korean.",
-    "settings": {
-        "language": {
-            "name": "Language / Ngon ngu",
-            "description": "Language for the Magical mod: vi = Tieng Viet, en = English, es = Espanol, ko = Korean (needs a Hangul font, falls back to English).",
-            "type": "string",
-            "default": "vi",
-            "one-of": ["vi", "en", "es", "ko"]
-        }
-    }
+    "description": "Mod phu tro cho Magical (magical.studio): dich giao dien sang English. Doi ngon ngu trong Settings for Magical."
 }
