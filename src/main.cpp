@@ -48,6 +48,9 @@ namespace magical::lang {
             {"Mau RGB co ban tuy chinh, chon qua nut Mau tuy chinh trong Cai dat Studio.", "Your custom base RGB color, picked via the Custom color button in Studio Settings."},
             {"Them bong do do sau 3D dang cu cho cac cau truc duoc trang tri.", "Adds extruded 3D depth shadows to decorated structures."},
             {"Gioi han an toan de tranh giat lag hoac crash trinh chinh sua.", "Safety limit to avoid lag or editor crashes."},
+            {"Ngon ngu", "Language"},
+            {"Ngon ngu giao dien cua Magical. Can mod Magical Language de chuyen sang English.", "Interface language of Magical. Requires the Magical Language mod to switch to English."},
+            {"Tieng Viet", "Vietnamese"},
 
             // --- Auto Deco Studio ---
             {"Trang tri", "Decorate"},
