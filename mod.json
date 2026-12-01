@@ -8,5 +8,11 @@
     "id": "magical.lang",
     "name": "Magical Language",
     "developer": "Magical Studio",
-    "description": "Mod phu tro cho Magical (magical.studio): dich giao dien sang English. Doi ngon ngu trong Settings for Magical."
+    "description": "Mod phu tro cho Magical (magical.studio): dich giao dien sang English. Doi ngon ngu trong Settings for Magical.",
+    "dependencies": {
+        "magical.studio": {
+            "version": ">=1.2.1",
+            "importance": "suggested"
+        }
+    }
 }
