@@ -318,15 +318,4 @@ class $modify(MagicalLangLabel, CCLabelBMFont) {
         }
         CCLabelBMFont::setString(str, needUpdateLabel);
     }
-
-    // Khi nhan duoc tao moi (phan lon chu trong Studio duoc tao theo cach nay).
-    static CCLabelBMFont* create(char const* str, char const* fnt) {
-        if (auto t = maybeTranslate(str)) return CCLabelBMFont::create(t->c_str(), fnt);
-        return CCLabelBMFont::create(str, fnt);
-    }
-
-    static CCLabelBMFont* create(char const* str, char const* fnt, float width, CCTextAlignment align, CCPoint offset) {
-        if (auto t = maybeTranslate(str)) return CCLabelBMFont::create(t->c_str(), fnt, width, align, offset);
-        return CCLabelBMFont::create(str, fnt, width, align, offset);
-    }
 };
