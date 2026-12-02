@@ -83,6 +83,12 @@ namespace magical::lang {
             {"Chi tiet: Gon", "Detail: Compact"},
             {"Hoa van: Auto", "Pattern: Auto"},
             {"Lop: Auto", "Layer: Auto"},
+            {"Cai_dat_Studio", "Studio Settings"},
+            {"Khoi", "Blocks"},
+            {"Doc", "Slopes"},
+            {"Gai", "Spikes"},
+            {"Cua", "Saws"},
+            {"Orb", "Orbs"},
             {"Chon khoi trong editor de xem thu!", "Select blocks in the editor to preview!"},
             {"Hay chon it nhat 1 khoi, gai, cua, banh rang, doc, orb hoac cong!", "Select at least 1 block, spike, saw, gear, slope, orb or portal!"},
             {"Khong co deco de xoa", "No deco to clear"},
@@ -275,6 +281,8 @@ namespace magical::lang {
     }
 }
 
+#define MAGICAL_LANG_INIT_HOOK 1
+
 using namespace geode::prelude;
 
 // Doc setting "language" cua mod Magical (magical.studio) toi da 2 lan/giay.
@@ -318,4 +326,15 @@ class $modify(MagicalLangLabel, CCLabelBMFont) {
         }
         CCLabelBMFont::setString(str, needUpdateLabel);
     }
+
+    // Nhan tao truc tiep bang CCLabelBMFont::create (tieu de, ten setting...) khong qua setString,
+    // nen hook them initWithString. Neu build loi, doi MAGICAL_LANG_INIT_HOOK thanh 0.
+#if MAGICAL_LANG_INIT_HOOK
+    bool initWithString(char const* str, char const* fnt, float width, CCTextAlignment align, CCPoint offset) {
+        if (auto t = maybeTranslate(str)) {
+            return CCLabelBMFont::initWithString(t->c_str(), fnt, width, align, offset);
+        }
+        return CCLabelBMFont::initWithString(str, fnt, width, align, offset);
+    }
+#endif
 };
